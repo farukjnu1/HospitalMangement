@@ -1,0 +1,97 @@
+﻿@model List<HospitalMangement.Models.Doctor>
+
+@{
+    ViewData["Title"] = "Doctor Report";
+}
+
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <div class="d-flex justify-content-between align-items-center">
+                <h4><i class="fas fa-user-md me-2"></i>Doctor Information Report</h4>
+                <div class="dropdown">
+                    <button class="btn btn-primary btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="fas fa-file-export me-1"></i> Export Report
+                    </button>
+                    <ul class="dropdown-menu">
+                        <li>
+                            <a class="dropdown-item text-success" href="@Url.Action("ExportReport", new { format = "excel" })" target="_blank">
+                                <i class="fas fa-file-excel me-1"></i> Excel
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item text-danger" href="@Url.Action("ExportReport", new { format = "pdf" })" target="_blank">
+                                <i class="fas fa-file-pdf me-1"></i> PDF
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item text-primary" href="@Url.Action("ExportReport", new { format = "word" })" target="_blank">
+                                <i class="fas fa-file-word me-1"></i> Word
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped" id="doctorTable">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Specialist</th>
+                            <th>Phone</th>
+                            <th>Email</th>
+                            <th>Visiting Fee</th>
+                            <th>Joining Date</th>
+                            <th>Photo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var doctor in Model)
+                        {
+                            <tr>
+                                <td>@doctor.DoctorId</td>
+                                <td>@doctor.DoctorName</td>
+                                <td>@doctor.Specialist?.SpecialistName</td>
+                                <td>@doctor.Phone</td>
+                                <td>@doctor.Email</td>
+                                <td>@doctor.VisitingFee</td>
+                                <td>@doctor.JoiningDate?.ToString("dd-MM-yyyy")</td>
+                                <td>
+                                    @if (!string.IsNullOrEmpty(doctor.Photo))
+                                    {
+                                        <img src="@doctor.Photo" alt="Doctor Photo" style="width: 60px; height: auto;" class="img-thumbnail" />
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">No Image</span>
+                                    }
+                                </td>
+
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.11.5/css/jquery.dataTables.min.css" />
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $('#doctorTable').DataTable({
+                pageLength: 10,
+                lengthMenu: [[5, 10, 25, 50, -1], [5, 10, 25, 50, "All"]],
+                order: [[6, 'desc']] 
+            });
+        });
+    </script>
+}
